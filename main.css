@@ -1,25 +1,20 @@
-* , ::after, ::before{
 
-}
 body{
     height: 100vh;
     display :flex;
     flex-direction: column;
     justify-content:space-around;
     padding:20px;
-    background-color:var(--color2)
+    background-color:var(--color2);
     margin-bottom:20px;
 }
 :root{
     --color1: #8e9290;
     --color2:rgb(224, 236, 221);
 }
-#title{
-/*background-color: red;*/
-}
+
 #register{
     color: var(--color1);
-    /*background-color: blue;*/
 }
 input{
 border-radius: 10px;
@@ -48,7 +43,6 @@ hr{
     width:45%;
 }
 #logo{
-    /*background-color: aqua;*/
     display: flex;
     flex-direction: row;
     justify-content:space-around;
