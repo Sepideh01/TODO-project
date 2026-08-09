@@ -1,0 +1,19 @@
+*, ::after, ::before{
+    margin: 0;
+    padding: 0%;
+    box-sizing: border-box;
+}
+:root{
+    --color1: #8e9290;
+    --color2:rgb(224, 236, 221);
+}
+body{
+    height: 100vh;
+    width:min(90vw,600px);
+    margin:0 auto 20px auto;
+    display :flex;
+    flex-direction: column;
+    
+    background-color:var(--color2);
+
+}

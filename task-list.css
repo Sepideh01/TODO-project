@@ -1,0 +1,141 @@
+*, *::after, *::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root{
+    --color2:rgb(224, 236, 221);
+}
+body{
+    display: flex;
+   justify-content:flex-start;
+    padding:20px;
+    gap:10px;
+}
+header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height:50px;
+}
+button{
+   border:none;
+   cursor:pointer;
+   transition:all 0.8s ease
+}
+.menu{
+    display:flex;
+    flex-direction: row;
+    gap:3px;
+}
+#main-menu button{
+      background-color: var(--color2);
+}
+#main-menu svg{
+    width:25px;
+    height: 25px;
+    background-color: var(--color2);
+}
+
+.hidden{
+    display: none;
+}
+#boxes{
+        display:flex;
+    flex-flow:row wrap;
+    justify-content: space-between;
+    align-items: center;
+    height:240px;
+}
+#boxes button{
+    width:calc((100% - 30px)/2);
+    height:100px;
+    border-radius: 20px;
+    display:flex;
+flex-direction: row;
+justify-content: space-around;
+align-items: center;
+padding:20px;
+}
+#all{
+ background-color: #60A5FA;
+
+}
+.box{
+    display: flex;
+    flex-direction: column;
+   justify-content: center;
+    align-items: center;
+}
+#today{
+background-color: #34D399;
+}
+#urgent{
+background-color: #F87171;
+}
+#completed{
+background-color:#FCD34D ;
+}
+#minus-folder{
+    display:inline;
+}
+#folders{
+  border: 1px solid #8e9290;
+  border-radius: 8px;;
+}
+.folder{
+    display:flex;
+    margin:3px 0;
+    align-items: center;
+}
+.next-icon{
+    width:calc(100% - 20px);
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color2);
+
+}
+.folder button{
+    border:none;
+}
+.folder span{
+  display:flex;
+  align-items: center;
+  margin:2px 0;
+}
+#new-folder{
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  margin-top:30%;
+  margin-left:auto;
+  margin-right:auto;
+  height:40vh;
+  width:60vw;
+  border:1px solid gray;
+  border-radius: 10px;
+  background-color:var(--color2);
+}
+#new-folder[open]{
+     display:flex;
+}
+#new-folder button{
+    background-color: #04c434;
+    color:var(--color2);
+    width:60px;
+    height:20px;
+    border-radius: 5px;
+}
+.folder-task{
+    width:30px;
+    height:30px;
+}
+#new-folder-img{
+    width:100px;
+    height: 100px;
+}
+#new-folder-name{
+    width:min(80%,300px);
+}
