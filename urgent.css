@@ -1,0 +1,121 @@
+header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height:50px;
+    align-items: center;
+}
+button{
+    color:black;
+    background-color: transparent;
+}
+body{
+    height:100vh;
+    width:90vw;
+    padding:20px;
+}
+#back{
+    color:black;
+}
+svg{
+    width: 24px;
+    height: 24px;
+}
+.sub-menu{
+    display: flex;
+    flex-direction: column;
+    border:2px solid #999;
+    padding:10px;
+    border-radius:20px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 10;
+}
+.sub-menu button{
+    display: flex;
+    align-items: center;
+}
+h1{
+    color:var(--urgent);
+}
+#done{
+    border-radius: 50%;
+    background-color: rgb(144, 231, 136);
+    width: 30px;
+    height:30px;
+}
+
+.checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #999;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.checkbox:checked {
+    background-color: var(--urgent);
+    border-color: var(--urgent);
+}
+.task-title{
+    appearance: none;
+    width: 92%;
+    height: 20px;
+    border: none;
+    margin:3px 0;
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    padding:0 5px;
+}
+.task{
+    display:flex;
+    align-items: center;
+    margin:10px;
+}
+
+
+
+
+
+footer{
+    position: fixed;
+    bottom: 30px;
+    width:calc(100% - 20px);
+}
+footer button{
+    outline: none;
+}
+#add{
+    color: var(--color2);
+}
+.circle{
+    background-color: var(--urgent);
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-div{
+    width:calc(100% - 20px);
+    display: flex;
+    justify-content: flex-end;
+}
+.bottom-menu{
+    width:calc(100% - 20px);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height:50px;
+}
+
+
+.hidden{
+    display: none;
+}

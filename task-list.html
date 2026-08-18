@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>task-list</title>
-    <link rel="stylesheet" href="task-list.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="task-list.css">
 </head>
 <body>
 <header>
@@ -15,7 +15,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
 </svg>
 </button>
-        <div id="menu-list" class="menu hidden">
+        <div class="menu hidden">
             <button id="add-folder" aria-label="add folder"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 10.5v6m3-3H9m4.06-7.19-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
 </svg>
@@ -33,22 +33,22 @@
 </header>
 <hr>
 <div id="boxes">
-    <button id="all" aria-label="all tasks">
+    <a id="all" aria-label="all tasks" href="">
         <img src="all.png" width="20px" height="20px" alt="all">
         <div class="box"><p>All</p><p id="all-task-numbers">0 tasks</p></div>
-    </button>
-    <button id="today" aria-label="today">
+    </a>
+    <a id="today" aria-label="today" href="">
         <img src="today.png" width="20px" height="20px" alt="today">
         <div class="box"><p>Today</p><p id="today-task-numbers">0 tasks</p></div>
-    </button>
-    <button id="urgent" aria-label="urgent task">
+    </a>
+    <a id="urgent" aria-label="urgent task" href="urgent.html">
         <img src="urgent.png" width="20px" height="20px" alt="urgent">
         <div class="box"><p>Urgent</p><p id="urgent-task-numbers">0 tasks</p></div>
-    </button>
-    <button id="completed" aria-label="completed task">
+    </a>
+    <a id="completed" aria-label="completed task" href="">
         <img src="completed.png" width="20px" height="20px" alt="completed">
         <div class="box"><p>Completed</p><p id="completed-task-numbers">0 tasks</p></div>
-    </button>
+    </a>
 </div>
 <hr class="line">
 <h3>Gmail</h3>

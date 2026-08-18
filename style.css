@@ -6,6 +6,10 @@
 :root{
     --color1: #8e9290;
     --color2:rgb(224, 236, 221);
+    --all:#60A5FA;
+    --today:#34D399;
+    --urgent:#F87171;
+    --completed:#FCD34D ;
 }
 body{
     height: 100vh;
@@ -13,7 +17,12 @@ body{
     margin:0 auto 20px auto;
     display :flex;
     flex-direction: column;
-    
+
     background-color:var(--color2);
 
+}
+button{
+   border:none;
+   cursor:pointer;
+   transition:all 0.8s ease
 }
