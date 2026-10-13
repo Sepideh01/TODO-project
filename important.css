@@ -1,0 +1,248 @@
+::root{
+    --details:rgb(136, 197, 141);
+}
+body{
+    height:100vh;
+    padding:20px;
+    position: relative;
+}
+header{
+    width:100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height:50px;
+    align-items: center;
+}
+button{
+    color:black;
+    background-color: transparent;
+}
+#back{
+    color:black;
+}
+svg{
+    width: 24px;
+    height: 24px;
+}
+.sub-menu{
+    display: flex;
+    flex-direction: column;
+    border:2px solid #999;
+    padding:10px;
+    border-radius:20px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 10;
+}
+.sub-menu button{
+    display: flex;
+    align-items: center;
+}
+h1{
+    color:var(--important);
+}
+#done{
+    border-radius: 50%;
+    background-color: rgb(144, 231, 136);
+    width: 30px;
+    height:30px;
+}
+
+.checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #999;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.checkbox:checked {
+    background-color: var(--important);
+    border-color: var(--important);
+}
+.task-title{
+    appearance: none;
+    width: 92%;
+    height: 20px;
+    border: none;
+    margin:3px 0;
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    padding:0 5px;
+    font-size: 16px;
+}
+.task{
+    display:flex;
+    align-items: center;
+}
+.taskDiv{
+    width:98%;
+    margin-bottom: 8px;
+}
+.caption{
+   width:95%;
+   display:flex;
+   flex-direction: row;
+   justify-content: flex-start;
+   gap:5px;
+   margin-left:20px;
+   font-size: 12px;
+   color:#999;
+}
+.set-time{
+    color:var(--important)
+}
+
+
+
+
+#footer{
+    position: absolute;
+    bottom: 30px;
+    width:calc(100% - 20px);
+}
+#footer button{
+    outline: none;
+}
+#add{
+    color: var(--color2);
+}
+.circle{
+    background:linear-gradient(45deg , rgb(159, 221, 185),var(--important));
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-div{
+    width:calc(100% - 20px);
+    display: flex;
+    justify-content: flex-end;
+}
+.bottom-menu{
+    width:calc(100% - 20px);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height:50px;
+}
+
+#transfer-folders{
+    width:100vw;
+    height:100vh;
+    background-color: var(--color2);
+    border:1px solid var(--color1);
+    margin:auto
+}
+#transfer-header{
+    padding:10px;
+    display:flex;
+    flex-direction: row;
+    justify-content:space-between;
+    height: 100px;
+}
+#transfer-header button{
+    width:30px;
+    height:30px;
+    border-radius: 50%;
+    border:1px solid var(--color1);
+}
+
+#transfer-main{
+    padding:10px;
+    margin:10px;
+  background-color: #c7c5c5;
+  border-radius: 10px;
+}
+
+
+.transfer-add-folder hr{
+    margin:10px;
+}
+#set-time-date{
+    width:100vw;
+    height:100vh;
+    border:1px solid var(--color1);
+}
+.set-time-date-content{
+    width:100%;
+    height:100%;
+
+    border-radius: 5px;
+    display:flex;
+    background-color: var(--color2);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap:20px;
+    padding:10px;
+}
+
+.details-header{
+    width:100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.details-header button{
+    border:1px solid black;
+    border-radius:50%;
+}
+.box-details{
+    border:1px solid #caccca;
+    border-radius: 15px;
+    background:linear-gradient(45deg,#caccca, var(--color2),#caccca);
+    width:100%;
+    height:min(50px, min-content);
+    text-align: center;
+    outline: none;
+    padding: 10px;
+}
+.details-title{
+        font-size:20px;
+        font-weight: bold;
+}
+.date-time{
+    width:100%;
+}
+.detail-date-time-title{
+    color:var(--color1)
+}
+.details-date-time{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    height:30px;
+}
+
+#details-date-input, #details-time-input{
+    border:none;
+    height:100%;
+    background-color: transparent;
+    outline:none;
+}
+
+#reset{
+       border:1px solid #caccca;
+    border-radius: 15px;
+    background:linear-gradient(45deg,#caccca, var(--color2),#caccca);
+    width:100%;
+    height:min(50px, min-content);
+    text-align: center;
+    outline: none;
+    padding: 10px;
+}
+.hidden{
+    display: none;
+}

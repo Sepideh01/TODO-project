@@ -7,13 +7,13 @@
     --color1: #8e9290;
     --color2:rgb(224, 236, 221);
     --all:#60A5FA;
-    --today:#34D399;
-    --urgent:#F87171;
+    --important:#34D399;
+    --today:#f08f97;
     --completed:#FCD34D ;
+    --folder:rgb(192, 133, 219);
 }
 body{
-    height: 100vh;
-    width:min(90vw,600px);
+    width:min(90vw,760px);
     margin:0 auto 20px auto;
     display :flex;
     flex-direction: column;
@@ -21,8 +21,13 @@ body{
     background-color:var(--color2);
 
 }
-button{
-   border:none;
+
+button {
+    border:none;
    cursor:pointer;
-   transition:all 0.8s ease
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:active {
+  transform: scale(0.94);
 }

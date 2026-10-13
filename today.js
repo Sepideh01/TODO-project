@@ -1,0 +1,392 @@
+const back=document.getElementById("back");
+const menuButton=document.getElementById("menu-button");
+const select=document.getElementById("select");
+const showHideCompleteded=document.getElementById("show-hide-completed");
+const add=document.getElementById("add");
+const tasks=document.getElementById("tasks");
+const taskDiv=document.querySelector(".taskdiv");
+const subMenu=document.querySelector(".sub-menu");
+const done=document.getElementById("done");
+const addDiv=document.querySelector(".add-div");
+const bottomMenu=document.querySelector(".bottom-menu");
+const transfer=document.getElementById("transfer");
+const trash=document.getElementById("trash");
+const complete=document.getElementById("complete");
+const show=document.querySelector(".show");
+const hide=document.querySelector(".hide");
+const transferFolders=document.getElementById("transfer-folders")
+const transferMain=document.getElementById("transfer-main")
+const transferCancle=document.getElementById("transfer-cancel")
+const transferOk=document.getElementById("transfer-ok");
+const setTimeDate=document.getElementById("set-time-date");
+const detailsTitle=document.querySelector(".details-title");
+const detailsCancel=document.querySelector(".details-cancel");
+const detailsDone=document.querySelector(".details-done");
+const detailsDateInput=document.getElementById("details-date-input");
+const detailsTimeInput=document.getElementById("details-time-input");
+const reset=document.getElementById("reset");
+
+let tasksListToday=[];
+let taskSelectedToTransfer=[];
+let tempTaskName="";
+let currentTask="";
+let captionDate="";
+let captionTime="";
+let value="";
+let temp="";
+let tempIndex="";
+let tempDate = "";
+let tempTime = "";
+let allFolders = [];
+
+update();
+
+function update(){
+    tasksListToday=JSON.parse(localStorage.getItem("remindersToday")) || [];
+    allFolders=JSON.parse(localStorage.getItem("folderTasks")) || [];
+    uncompletedTasks()
+    transferToFolders();
+}
+
+/* menu*/
+menuButton.addEventListener("click",()=>{
+    subMenu.classList.remove("hidden");
+})
+
+document.addEventListener("click",(e)=>{
+    /* در صورت کلیک هرجا غیر منو پایین و select، منو پایین بسته بشه*/
+    if(!bottomMenu.classList.contains("hidden") && !select.contains(e.target) && !bottomMenu.contains(e.target) && !tasks.contains(e.target)){
+          bottomMenu.classList.add("hidden");
+          addDiv.classList.remove("hidden");
+          done.classList.add("hidden");
+          menuButton.classList.remove("hidden")
+    }
+     /*هر جا غیر منو کلیک شد، submenu بساه بشه*/
+    if(!subMenu.contains(e.target) && !menuButton.contains(e.target) ){
+   subMenu.classList.add("hidden");
+}
+})
+
+showHideCompleteded.addEventListener("click",()=>{
+    if(hide.classList.contains("hidden")){
+        show.classList.add("hidden");
+        hide.classList.remove("hidden");
+        completedTasks();
+    }else{
+        hide.classList.add("hidden");
+        show.classList.remove("hidden")
+        uncompletedTasks();
+    }
+})
+
+/* show-hide completed tasks buttom*/
+function completedTasks(){
+    tasks.innerHTML="";
+    tasksListToday.forEach(i=>{
+        const html=`<div class="taskDiv">
+         <div class="task">
+            <input type="checkbox" class="checkbox" ${i.finish ? "checked" : ""}/>
+            <input type="text" class="task-title" id="${i.id}" value="${i.title}"/><button class="set-time"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+</svg>
+</button>
+        </div>
+        <div class="caption">
+        <div class="caption-text">${i.folder}</div><div class="caption-date">${i.date? ",": ""}${i.date}</div><div class="caption-time">${i.time? ",": ""}${i.time}</div>
+        </div>
+        </div>`
+        tasks.insertAdjacentHTML("beforeend", html);
+    })
+}
+
+function uncompletedTasks(){
+    tasks.innerHTML="";
+    tasksListToday.filter(i=>i.finish===false).forEach(i=>{
+        const html=` <div class="taskDiv">
+        <div class="task">
+            <input type="checkbox" class="checkbox">
+            <input type="text" class="task-title" id="${i.id}" value="${i.title}"/>
+            <button class="set-time"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+</svg>
+</button>
+        </div>
+        <div class="caption">
+        <div class="caption-text">${i.folder}</div><div class="caption-date">${i.date? ",": ""}${i.date}</div><div class="caption-time">${i.time? ",": ""}${i.time}</div>
+        </div>
+        </div>`
+        tasks.insertAdjacentHTML("beforeend", html);
+})
+}
+
+/*back*/
+back.addEventListener("click",()=>{
+    localStorage.setItem("remindersToday",JSON.stringify(tasksListToday));
+})
+
+/*add*/
+add.addEventListener("click", ()=>{
+    now = new Date();
+    const html=`<div class="taskDiv">
+        <div class="task">
+            <input type="checkbox" class="checkbox" disabled/>
+            <input type="text" class="task-title" id="${Date.now()}"/>
+            <button class="set-time"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+            </svg>
+            </button>
+        </div>
+        <div class="caption">
+        <div class="caption-text">Reminders</div><div class="caption-date">${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}</div><div class="caption-time"></div>
+        </div>
+        </div>`
+    tasks.insertAdjacentHTML("beforeend", html);
+    addDiv.classList.add("hidden");
+    menuButton.classList.add("hidden");
+    done.classList.remove("hidden");
+    done.disabled = true;
+    tasks.querySelectorAll(".set-time").forEach(i=>i.disabled=true);
+
+})
+
+tasks.addEventListener("input",(e)=>{
+    if (e.target.matches(".task-title")) {
+        done.disabled = !e.target.value.trim();
+    }
+})
+
+document.addEventListener("click",(e)=>{
+/* در صورت خالی بودن task اون خط بسته بشه و دکمه done غیر فعال باشه*/
+    if(!tasks.children.length){
+        return
+    }
+    else{
+        const lastElement=tasks.lastElementChild.querySelector(".task-title")
+        if(!lastElement.contains(e.target) && !add.contains(e.target) && !lastElement.value){
+            tasks.lastElementChild.remove();
+            addDiv.classList.remove("hidden");
+            done.classList.add("hidden");
+            done.disabled=true;
+            menuButton.classList.remove("hidden");
+        }
+    }
+})
+
+/*select*/
+select.addEventListener("click",()=>{
+    if(tasks.children.length){
+        trash.disabled=false;
+        transfer.disabled=false;
+        complete.disabled=false;
+        subMenu.classList.add("hidden");
+        addDiv.classList.add("hidden");
+        bottomMenu.classList.remove("hidden");
+        menuButton.classList.add("hidden");
+        done.classList.remove("hidden");
+        done.disabled=false;
+        [...tasks.children].forEach(i=>{i.querySelector(".task-title").disabled=true;
+                                        i.querySelector(".checkbox").disabled=false
+                                        i.querySelector(".set-time").disabled=true;
+                                        i.querySelector(".checkbox").checked=false}
+        )
+    }
+})
+
+/*trash*/
+trash.addEventListener("click",()=>{
+    [...tasks.children].forEach(i=>{
+        if(i.firstElementChild.firstElementChild.checked){
+        const index=tasksListToday.findIndex(j=>j.id === i.firstElementChild.children[1].id)
+         if(index!== -1){
+           tasksListToday.splice(index,1);
+         }
+        i.remove();
+        }
+})
+})
+
+/*complete*/
+complete.addEventListener("click",()=>{
+    [...tasks.children].forEach(i=>{
+        if(i.firstElementChild.firstElementChild.checked){
+            const index=tasksListToday.findIndex(j=>j.id === i.querySelector(".task-title").id)
+             if(index !== -1){
+                tasksListToday[index].finish=true;
+            }
+            if(hide.classList.contains("hidden")){
+                i.remove();
+            }
+        }
+})
+})
+
+/*transfer*/
+transfer.addEventListener("click",()=>{
+    taskSelectedToTransfer=tasks.querySelectorAll(".checkbox:checked");
+   transferFolders.showModal();
+})
+
+transferCancle.addEventListener("click",()=>{
+    transferFolders.close();
+    araseCheckbox()
+})
+
+transferOk.addEventListener("click",()=>{
+    const whichFolder=transferMain.querySelector(".transfer-checkbox:checked").parentElement.children[2].innerHTML
+    taskSelectedToTransfer.forEach(i=>{
+        const temp=i.parentElement.children[1];
+        const index=tasksListToday.findIndex(j=>j.id===temp.id);
+        if(index !== -1){
+            tasksListToday[index].folder=whichFolder;
+        i.closest(".taskDiv").querySelector(".caption-text").innerHTML =`${whichFolder}`;
+        }
+    })
+    transferFolders.close()
+    araseCheckbox();
+    [...tasks.children].forEach(i=>{i.querySelector(".task-title").disabled=false;
+                                        i.querySelector(".checkbox").disabled=false
+                                        i.querySelector(".set-time").disabled=false;}
+        )
+})
+
+/*done*/
+done.addEventListener("click",()=>{
+    if(show.classList.contains("hidden")){
+        completedTasks();
+    }
+    done.classList.add("hidden");
+    addDiv.classList.remove("hidden");
+    menuButton.classList.remove("hidden");
+    [...tasks.children].forEach(i=>{
+        i.querySelector(".checkbox").disabled=false;
+        i.querySelector(".task-title").disabled=false;
+        i.querySelector(".set-time").disabled=false;
+    })
+    }
+)
+
+ /* در صورت کلیک شدن هرجایی از صفحه تابع update رو اجرا کن که در آنجا چک میکنه ایا input ای تغییر کرده یا نه*/
+tasks.addEventListener("change",(e)=>{
+        const purpose=e.target.parentElement;
+        const exist=tasksListToday.findIndex(j=>j.id===purpose.children[1].id)
+/* اگر از قبل بود حالا چک کن کدوم INPUT  تغییر کرده*/
+        if(exist !== -1){
+            const index=tasksListToday.findIndex(j=>j.id === purpose.children[1].id)
+                if(e.target.matches(".checkbox") && e.target.checked && bottomMenu.classList.contains("hidden")){
+                    setTimeout(()=>{
+                    if(show.classList.contains("hidden")){
+                            purpose.parentElement.remove();
+                        }
+                    tasksListToday[index].finish=true;
+                },100)
+                }else if(e.target.matches(".checkbox") && e.target.checked===false && bottomMenu.classList.contains("hidden")){
+                    setTimeout(()=>{
+                    tasksListToday[index].finish=false;
+                    },100)
+                }else  if (e.target.matches(".task-title") && done.classList.contains("hidden")){
+                    tasksListToday[exist].title=purpose.children[1].value;
+                }
+            }
+/*اگر ورودی جدیده*/
+        else{
+                tasksListToday.push({
+                title:e.target.value,
+                folder:e.target.closest(".taskDiv").children[1].children[0].innerHTML,
+                finish:false,
+                date:e.target.closest(".taskDiv").children[1].children[1].innerHTML,
+                time:e.target.closest(".taskDiv").children[1].children[2].innerHTML,
+                id:e.target.id,
+         })
+        }
+})
+
+
+
+function transferToFolders(){
+    const folderNames=[];
+    transferMain.innerHTML = `<div class="transfer-add-folder"><div></div>
+            <input type="radio" name="folder" class="transfer-checkbox" checked>
+            <div>Reminders</div>
+            </div>`;
+    allFolders.forEach(i=>folderNames.push(i.name));
+    folderNames.splice(0,1)
+    folderNames.forEach(i=>{
+        const html=`
+        <div class="transfer-add-folder">
+        <hr>
+            <input type="radio" name="folder" class="transfer-checkbox">
+            <div>${i}</div>
+            </div>`
+        transferMain.insertAdjacentHTML("beforeend",html)
+    })
+}
+
+function araseCheckbox(){
+    [...tasks.children].forEach(i=>i.firstElementChild.firstElementChild.checked=false)
+}
+
+/*در صورتیکه دکمه set-time زده شود، صفحه تنظیم روز و ساعت باز شود.*/
+document.addEventListener("click",(e)=>{
+    if(e.target.closest(".set-time")){
+        const setTime=e.target.closest(".set-time");
+        tempTaskName=setTime.parentElement.children[1];
+        value=tempTaskName.value;
+        currentTask=setTime.closest(".taskDiv");
+        captionDate=currentTask.children[1].children[1];
+        captionTime=currentTask.children[1].children[2];
+        detailsTitle.value=value;
+        tempDate = detailsDateInput.value;
+        tempTime = detailsTimeInput.value;
+        tempIndex=tasksListToday.findIndex(i=>i.id===tempTaskName.id);
+        if(tempIndex !== -1){
+            detailsDateInput.value=tasksListToday[tempIndex].date;
+        detailsTimeInput.value=tasksListToday[tempIndex].time;
+        }
+        setTimeDate.showModal();
+        }
+})
+
+detailsDateInput.addEventListener("change",()=>{
+    tempDate= detailsDateInput.value
+})
+
+detailsTimeInput.addEventListener("change",()=>{
+    tempTime= detailsTimeInput.value
+})
+
+detailsCancel.addEventListener("click",()=>{
+    setTimeDate.close();
+})
+
+detailsDone.addEventListener("click",()=>{
+        if(!detailsTitle.value.trim()){
+        alert("Task's name can't be empty");
+
+    }else{
+        tempTaskName.value=detailsTitle.value.trim()
+        setTimeDate.close();
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        tempIndex=tasksListToday.findIndex(i=>i.id===tempTaskName.id);
+        if(tempIndex !== -1){
+            if(detailsTitle.value){
+                tasksListToday[tempIndex].title=detailsTitle.value;
+                tasksListToday[tempIndex].date=(!detailsDateInput.value && detailsTimeInput.value)? today:tempDate;
+                tasksListToday[tempIndex].time=tempTime;
+                captionTime.innerHTML=`${detailsTimeInput.value? ",":""}${detailsTimeInput.value}`;
+                captionDate.innerHTML=`${detailsDateInput.value? ",":""}${tasksListToday[tempIndex].date}`;
+            }
+}}})
+
+reset.addEventListener("click", ()=>{
+    captionTime.innerHTML="";
+    captionDate.innerHTML="";
+    detailsDateInput.value="";
+    detailsTimeInput.value="";
+    tempDate="";
+    tempTime=""
+        tempIndex=tasksListToday.findIndex(i=>i.id===tempTaskName.id);
+        if(tempIndex !== -1){
+            tasksListToday[tempIndex].time=""
+            tasksListToday[tempIndex].date=""
+}})

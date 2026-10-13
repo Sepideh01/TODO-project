@@ -3,6 +3,10 @@
     padding: 0;
     box-sizing: border-box;
 }
+a{
+   color:black;
+   text-decoration: none;
+}
 :root{
     --color2:rgb(224, 236, 221);
 }
@@ -20,70 +24,127 @@ header{
 }
 .menu{
     display:flex;
-    flex-direction: row;
+    flex-direction: column;
     gap:3px;
+    border-radius: 10px;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 11;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-#main-menu button{
-      background-color: var(--color2);
+#main-menu {
+    position: relative;
+    z-index: 10;
 }
-#main-menu svg{
+#menu-button {
+    width: 100px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+#menu-button:hover {
+    background-color: #eaece9;
+}
+
+#main-menu svg {
+    background-color: transparent;
+    color: #555555;
     width:25px;
     height: 25px;
-    background-color: var(--color2);
 }
 
-.hidden{
-    display: none;
+.menu button{
+    background: transparent;
+          display: flex;
+      flex-direction: row;
+     align-items: center;
 }
+#main-menu button{
+      background-color: transparent;
+
+}
+
 #boxes{
-        display:flex;
-    flex-flow:row wrap;
-    justify-content: space-between;
-    align-items: center;
-    height:240px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    height: auto;
 }
+
 #boxes a{
-    width:calc((100% - 30px)/2);
-    height:100px;
-    border-radius: 20px;
     display:flex;
     flex-direction: row;
-    justify-content: space-around;
     align-items: center;
-    padding:20px;
-    color:black;
     text-decoration:none;
-}
-#all{
- background-color: var(--all);
 
+     width: 100%;
+    min-height: 110px;
+    height: auto;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
-.box{
+.box {
     display: flex;
     flex-direction: column;
-   justify-content: center;
-    align-items: center;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.box p:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    color: #252525;
+}
+
+.box p:last-child {
+    font-size: 13px;
+    color: #777777;
+}
+
+#boxes a:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+#all{
+ background: linear-gradient(45deg , rgb(217, 218, 233), var(--all));
+}
+
+#important{
+background:linear-gradient(45deg,rgb(220, 241, 226), var(--important)) ;
 }
 #today{
-background-color: var(--today);
-}
-#urgent{
-background-color: var(--urgent)
+background:linear-gradient(45deg,rgb(245, 217, 217), var(--today)) ;
 }
 #completed{
-background-color:var(--completed)
+background:linear-gradient(45deg,rgb(231, 231, 193), var(--completed)) ;
 }
-#minus-folder{
-    display:inline;
-}
+
 #folders{
-  border: 1px solid #8e9290;
-  border-radius: 8px;;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    overflow: hidden;
+    border-radius: 8px;
 }
 .folder{
     display:flex;
     margin:3px 0;
     align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eeeeee;
+    gap: 10px;
 }
 .next-icon{
     width:calc(100% - 20px);
@@ -91,7 +152,7 @@ background-color:var(--completed)
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--color2);
+    background-color: #ffffff;
 
 }
 .folder button{
@@ -106,9 +167,7 @@ background-color:var(--completed)
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  margin-top:30%;
-  margin-left:auto;
-  margin-right:auto;
+  margin:auto;
   height:40vh;
   width:60vw;
   border:1px solid gray;
@@ -135,4 +194,9 @@ background-color:var(--completed)
 }
 #new-folder-name{
     width:min(80%,300px);
+    outline: none;
+}
+
+.hidden{
+    display: none;
 }
